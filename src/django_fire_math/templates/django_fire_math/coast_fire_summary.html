@@ -1,0 +1,27 @@
+<section class="fire-math-summary" aria-label="Coast FIRE Summary">
+  <header class="fire-math-summary__header">
+    <h3 class="fire-math-summary__title">Coast FIRE Summary</h3>
+    <span class="fire-math-summary__status">
+      {% if summary.is_coast_fire %}Coast FIRE Reached{% else %}Building Toward Coast FIRE{% endif %}
+    </span>
+  </header>
+  <dl class="fire-math-summary__metrics">
+    <div>
+      <dt>FI Target ({{ summary.withdrawal_rate_percent }}% SWR)</dt>
+      <dd>${{ summary.fi_number|floatformat:2 }}</dd>
+    </div>
+    <div>
+      <dt>Coast FIRE Number Today</dt>
+      <dd>${{ summary.coast_fire_number|floatformat:2 }}</dd>
+    </div>
+    <div>
+      <dt>Projected Coast Value (Age {{ summary.retirement_age|floatformat:0 }})</dt>
+      <dd>${{ summary.projected_coast_value|floatformat:2 }}</dd>
+    </div>
+    <div>
+      <dt>Required Monthly Contribution</dt>
+      <dd>${{ summary.required_monthly_contribution|floatformat:2 }}</dd>
+    </div>
+  </dl>
+  <p class="fire-math-summary__disclaimer">{{ summary.disclaimer }}</p>
+</section>
